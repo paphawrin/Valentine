@@ -1,714 +1,94 @@
-<!doctype html>
-<html lang="th" class="h-full">
+<!DOCTYPE html>
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surprise For You 💝</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    body { box-sizing: border-box; }
-    * { font-family: 'Mali', 'Prompt', cursive, sans-serif; }
-
-    h1, h2, h3 { font-family: 'Mali', cursive; font-weight: 700; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(5deg); }
-    }
-    @keyframes sparkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.2); }
-    }
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.1); }
-      50% { transform: scale(1); }
-      75% { transform: scale(1.15); }
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes confetti {
-      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
-    }
-
-    .float-animation { animation: float 3s ease-in-out infinite; }
-    .sparkle { animation: sparkle 2s ease-in-out infinite; }
-    .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
-    .slide-up { animation: slideUp 0.6s ease-out forwards; }
-
-    .confetti-piece {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      animation: confetti 3s ease-out forwards;
-    }
-
-    .menu-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-    .menu-card:hover { transform: translateY(-8px) scale(1.02); }
-
-    .glow-effect { box-shadow: 0 0 30px rgba(255, 182, 193, 0.5); }
-
-    .option-btn { transition: all 0.3s ease; }
-    .option-btn:hover { transform: scale(1.05); }
-    .option-btn:active { transform: scale(0.95); }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-    .animate-shake { animation: shake 0.3s ease-in-out; }
-
-    /* ===== Memory Match Game ===== */
-    .game-card {
-      position: relative;
-      height: 90px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.9);
-      box-shadow: 0 10px 25px rgba(255, 107, 157, 0.15);
-      cursor: pointer;
-      user-select: none;
-      overflow: hidden;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .game-card:hover { transform: translateY(-2px); }
-    .game-card:active { transform: scale(0.98); }
-
-    .game-card .front,
-    .game-card .back {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      backface-visibility: hidden;
-      transition: transform .25s ease;
-    }
-
-    .game-card .front { transform: rotateY(180deg); }
-    .game-card .back {
-      background: linear-gradient(135deg, #ff6b9d, #ff8fab);
-      color: white;
-      font-size: 28px;
-    }
-
-    .game-card.flipped .front { transform: rotateY(0deg); }
-    .game-card.flipped .back  { transform: rotateY(180deg); }
-
-    .game-card.matched {
-      cursor: default;
-      box-shadow: 0 12px 30px rgba(147, 112, 219, 0.2);
-      opacity: 0.95;
-    }
-
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 420px) {
-      .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .game-card { height: 88px; }
-    }
-  </style>
-
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Surprise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <style>
+        body { font-family: 'Mali', 'Prompt', sans-serif; }
+        .hidden { display: none; }
+        .flower-popup { display: none; padding: 20px; background-color: #ff99cc; border-radius: 10px; color: white; text-align: center; }
+        .menu-item { padding: 15px; background-color: #ff66b2; border-radius: 8px; text-align: center; cursor: pointer; transition: transform 0.3s ease-in-out; }
+        .menu-item:hover { transform: scale(1.1); }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 20px; }
+    </style>
 </head>
+<body class="bg-pink-50">
 
-<body class="h-full overflow-auto">
-  <div id="app-wrapper" class="min-h-full w-full">
-
-    <!-- Lock Screen -->
-    <div id="lock-screen" class="min-h-full w-full flex items-center justify-center p-4"
-      style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffb6c1 100%);">
-
-      <div class="text-center max-w-md w-full">
-        <!-- Floating Hearts Background -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="absolute top-10 left-10 text-4xl float-animation" style="animation-delay: 0s;">💕</div>
-          <div class="absolute top-20 right-20 text-3xl float-animation" style="animation-delay: 0.5s;">💖</div>
-          <div class="absolute bottom-32 left-20 text-5xl float-animation" style="animation-delay: 1s;">💗</div>
-          <div class="absolute bottom-20 right-10 text-4xl float-animation" style="animation-delay: 1.5s;">💝</div>
-          <div class="absolute top-40 left-1/2 text-3xl float-animation" style="animation-delay: 2s;">✨</div>
+    <!-- หน้าแรก (รหัส 4 หลัก) -->
+    <div id="login-page" class="flex justify-center items-center h-screen">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h1 class="text-2xl font-bold text-center mb-4">Enter 4-Digit Code</h1>
+            <input id="code-input" type="text" maxlength="4" class="p-2 border rounded w-full mb-4" placeholder="Enter Code">
+            <button onclick="checkCode()" class="bg-pink-500 text-white p-2 rounded w-full">Submit</button>
         </div>
-
-        <div class="relative z-10">
-          <div class="text-8xl mb-2 heartbeat"></div>
-          <h1 class="text-3xl font-bold mb-2" style="color: #ff6b9d;">Happy Valentine's Day</h1>
-
-          <p class="text-lg mb-8" style="color: #e75480;">กรอกรหัสลับเพื่อเปิดดู 💌</p>
-
-          <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl glow-effect">
-            <div class="relative mb-6">
-              <input type="text" id="password-input" placeholder="รหัสอะไรน๊าา..."
-                class="w-full px-6 py-4 text-xl text-center rounded-full border-3 border-pink-300 focus:border-pink-500 focus:outline-none transition-all"
-                style="background: linear-gradient(to right, #fff0f5, #fff);">
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-2xl">🔐</span>
-            </div>
-
-            <button id="unlock-btn"
-              class="w-full py-4 text-xl font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-              style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-              เปิดเซอร์ไพรส์ 💖
-            </button>
-
-            <p id="error-msg" class="mt-4 text-red-500 text-sm hidden">รหัสไม่ถูกต้อง ลองใหม่นะ 😢</p>
-          </div>
-
-          <p class="mt-6 text-sm" style="color: #c44569;">💡 ลองนึกถึงวันพิเศษของเรา</p>
-        </div>
-      </div>
     </div>
 
-    <!-- Main Content -->
-    <div id="main-content" class="min-h-full w-full hidden"
-      style="background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 50%, #ffd6e7 100%);">
-
-      <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
-
-      <!-- Game Page (Memory Match) -->
-      <div id="game-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full text-center slide-up">
-          <div class="text-6xl mb-3 heartbeat">🧩</div>
-          <h2 class="text-3xl font-bold mb-2" style="color:#ff6b9d;">เกมจับคู่</h2>
-          <p class="text-sm mb-5" style="color:#e75480;">จับคู่ให้ครบเพื่อไปต่อ 💕</p>
-
-          <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-5 shadow-xl glow-effect">
-            <div class="flex items-center justify-between mb-3">
-              <div class="text-sm" style="color:#d63384;">คู่ที่เจอแล้ว: <span id="match-count">0</span>/<span id="match-total">6</span></div>
-              <button id="restart-game"
-                class="text-xs font-semibold px-3 py-2 rounded-full text-white"
-                style="background: linear-gradient(135deg,#9370db,#ba55d3);">
-                🔄 เริ่มใหม่
-              </button>
-            </div>
-
-            <div id="game-grid" class="game-grid"></div>
-
-            <div id="game-win" class="hidden mt-4">
-              <div class="text-2xl font-bold mb-2" style="color:#d63384;">เก่งมากกก ✨</div>
-              <button id="go-to-menu"
-                class="w-full mt-2 px-8 py-3 text-lg font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-                style="background: linear-gradient(135deg,#ff6b9d,#ff8fab);">
-                ไปต่อ 💕
-              </button>
-            </div>
-          </div>
-
-          <p class="mt-4 text-xs" style="color:#c44569;">ทริค: จำตำแหน่งหัวใจไว้ 😘</p>
-        </div>
-      </div>
-
-      <!-- Welcome Section -->
-      <div id="welcome-section" class="min-h-full w-full flex flex-col items-center justify-center p-6">
-        <div class="text-center slide-up relative z-10">
-          <h1 class="text-3xl font-bold mb-2" style="color: #ff6b9d;">Happy Valentine's Day</h1>
-          <div class="text-7xl mb-4 heartbeat"></div>
-          <h2 id="welcome-title" class="text-4xl font-bold mb-3" style="color: #d63384;">สำหรับคนพิเศษของเค้า</h2>
-          <p class="text-xl mb-8" style="color: #e75480;">เลือกเมนูที่ชอบเลยเตง ✨</p>
-
-          <!-- Menu Grid 2x2 -->
-          <div class="grid grid-cols-2 gap-6 max-w-md w-full mx-auto">
-
-            <button id="menu-blessing"
-              class="menu-card bg-white rounded-3xl p-8 shadow-lg glow-effect flex flex-col items-center justify-center text-center min-h-40">
-              <div class="text-6xl sparkle mb-3">💌</div>
-              <h3 class="text-lg font-semibold" style="color: #d63384;">วาเลนไทน์</h3>
-              <p class="text-xs mt-1" style="color: #e75480;">ข้อความจากใจ</p>
-            </button>
-
-            <button id="menu-your-wish"
-              class="menu-card bg-white rounded-3xl p-8 shadow-lg flex flex-col items-center justify-center text-center min-h-40"
-              style="box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);">
-              <div class="text-6xl sparkle mb-3" style="animation-delay: 0.3s;">👑</div>
-              <h3 class="text-lg font-semibold" style="color: #d4a574;">ตามใจแฟน</h3>
-              <p class="text-xs mt-1" style="color: #c9a86c;">เลือกสิ่งที่ต้องการ</p>
-            </button>
-
-            <button id="menu-pick-one"
-              class="menu-card bg-white rounded-3xl p-8 shadow-lg flex flex-col items-center justify-center text-center min-h-40"
-              style="box-shadow: 0 0 30px rgba(147, 112, 219, 0.3);">
-              <div class="text-6xl sparkle mb-3" style="animation-delay: 0.6s;">🍽️</div>
-              <h3 class="text-lg font-semibold" style="color: #9370db;">กินอะไรดีนะ</h3>
-              <p class="text-xs mt-1" style="color: #a78bfa;">สุ่มเซอร์ไพรส์</p>
-            </button>
-
-            <button id="menu-secret-box"
-              class="menu-card bg-white rounded-3xl p-8 shadow-lg flex flex-col items-center justify-center text-center min-h-40"
-              style="box-shadow: 0 0 30px rgba(220, 20, 60, 0.3);">
-              <div class="text-6xl sparkle mb-3" style="animation-delay: 0.9s;">🔐</div>
-              <h3 class="text-lg font-semibold" style="color: #dc143c;">กล่องความลับ</h3>
-              <p class="text-xs mt-1" style="color: #e9436f;">ข้อความจากใจจริง</p>
-            </button>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- Blessing Page -->
-      <div id="blessing-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full text-center slide-up">
-          <div class="text-7xl mb-6 heartbeat">💌</div>
-          <h2 class="text-3xl font-bold mb-4" style="color: #d63384;">วาเลนไทน์</h2>
-          <div class="bg-white rounded-3xl p-8 shadow-xl glow-effect">
-            <p id="blessing-content" class="text-lg leading-relaxed" style="color: #555;"></p>
-          </div>
-          <button id="back-menu-1"
-            class="mt-8 px-8 py-3 text-lg font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-            style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-            กลับหน้าเมนู 💕
-          </button>
-        </div>
-      </div>
-
-      <!-- Your Wish Page -->
-      <div id="wish-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full slide-up">
-          <div class="text-center mb-8">
-            <div class="text-6xl mb-4 heartbeat">👑</div>
-            <h2 class="text-3xl font-bold" style="color: #d4a574;">ตามใจแฟน</h2>
-            <p class="text-sm mt-2" style="color: #c9a86c;">เลือกสิ่งที่ต้องการ</p>
-          </div>
-          <div id="wish-options-container" class="space-y-3"></div>
-          <button id="back-menu-2"
-            class="w-full mt-6 px-8 py-3 text-lg font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-            style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-            กลับหน้าเมนู 💕
-          </button>
-        </div>
-      </div>
-
-      <!-- Wish Result Page -->
-      <div id="wish-result-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full text-center slide-up">
-          <div id="wish-result-icon" class="text-7xl mb-6 heartbeat">✨</div>
-          <h2 id="wish-result-title" class="text-3xl font-bold mb-4" style="color: #d4a574;"></h2>
-          <div class="bg-white rounded-3xl p-8 shadow-xl glow-effect">
-            <p id="wish-result-text" class="text-lg leading-relaxed font-bold" style="color: #555;"></p>
-          </div>
-          <div class="flex gap-3 mt-6 justify-center">
-            <button id="pick-again-wish"
-              class="px-6 py-2 text-sm font-semibold text-white rounded-full transition-all"
-              style="background: linear-gradient(135deg, #d4a574, #c9a86c);">
-              ✏️ เลือกใหม่
-            </button>
-            <button id="back-menu-3"
-              class="px-6 py-2 text-sm font-semibold text-white rounded-full transition-all"
-              style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-              กลับเมนู
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pick One Page -->
-      <div id="pick-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full slide-up">
-          <div class="text-center mb-8">
-            <div class="text-6xl mb-4 heartbeat">🎰</div>
-            <h2 class="text-3xl font-bold" style="color: #9370db;">กินอะไรดีนะ</h2>
-            <p class="text-sm mt-2" style="color: #a78bfa;">เอาที่แฟนชอบเลยนะ</p>
-          </div>
-          <div id="pick-options-container" class="space-y-3"></div>
-          <button id="back-menu-4"
-            class="w-full mt-6 px-8 py-3 text-lg font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-            style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-            กลับหน้าเมนู 💕
-          </button>
-        </div>
-      </div>
-
-      <!-- Pick Result Page -->
-      <div id="pick-result-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full text-center slide-up">
-          <div id="pick-result-icon" class="text-7xl mb-6 heartbeat">🎉</div>
-          <h2 class="text-3xl font-bold mb-4" style="color: #9370db;">ไปกันนนน 🎊</h2>
-          <div class="bg-white rounded-3xl p-8 shadow-xl glow-effect">
-            <p id="pick-result-text" class="text-2xl leading-relaxed font-bold" style="color: #555;"></p>
-          </div>
-          <div class="flex gap-3 mt-6 justify-center">
-            <button id="pick-again-pick"
-              class="px-6 py-2 text-sm font-semibold text-white rounded-full transition-all"
-              style="background: linear-gradient(135deg, #9370db, #ba55d3);">
-              🎰 สุ่มใหม่
-            </button>
-            <button id="back-menu-5"
-              class="px-6 py-2 text-sm font-semibold text-white rounded-full transition-all"
-              style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-              กลับเมนู
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Secret Box Page -->
-      <div id="secret-box-page" class="min-h-full w-full hidden flex-col items-center justify-center p-6">
-        <div class="max-w-md w-full text-center slide-up">
-          <div class="text-7xl mb-6 heartbeat">🔐</div>
-          <h2 class="text-3xl font-bold mb-4" style="color: #dc143c;">กล่องความลับ</h2>
-
-          <div class="bg-white rounded-3xl p-8 shadow-xl" style="box-shadow: 0 0 30px rgba(220, 20, 60, 0.3);">
-            <p id="secret-box-content" class="text-lg leading-relaxed whitespace-pre-wrap" style="color: #555;"></p>
-          </div>
-
-          <div class="flex gap-3 justify-center mt-8">
-            <div class="text-4xl animate-pulse">💕</div>
-            <div class="text-4xl animate-pulse" style="animation-delay: 0.2s;">💖</div>
-            <div class="text-4xl animate-pulse" style="animation-delay: 0.4s;">💗</div>
-          </div>
-
-          <button id="back-menu-6"
-            class="w-full mt-8 px-8 py-3 text-lg font-semibold text-white rounded-full transition-all hover:shadow-lg active:scale-95"
-            style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);">
-            กลับหน้าเมนู 💕
-          </button>
-        </div>
-      </div>
-
+    <!-- หน้าเกมจับคู่ภาพ -->
+    <div id="memory-game-page" class="hidden">
+        <h2 class="text-2xl font-bold text-center mb-4">Memory Game</h2>
+        <!-- Add your game logic here -->
+        <button onclick="startMemoryGame()" class="bg-pink-500 text-white p-2 rounded w-full">Start Game</button>
     </div>
-  </div>
 
-  <script>
-    const defaultConfig = {
-      secret_code: "1425",
-      partner_name: "คนพิเศษของเค้า",
-      blessing_message: "เค้ารักแฟ้มที่สุด\nไม่ว่าอะไรจะเกิดขึ้น\nเค้าจะอยู่ข้างแฟ้มเสมอ\nและขอให้ตัวอยู่ฉลองกับเค้า\nแบบนี้ไปทุกเทศกาลเลยนะ\nจูบ จูบ 💋💋",
-      wish_option_1: "นวดตัว 💆",
-      wish_option_2: "ตามใจ 1 วันมีข้อแม้",
-      wish_option_3: "ทำกับข้าวให้กิน 🍚",
-      wish_option_4: "ทำงานบ้าน 🧹",
-      wish_option_5: "ยอมแฟน 1 อย่าง 💕",
-      wish_option_6: "พิมสิงที่อยากให้ตามใจ",
-      pick_option_1: "ชาบู 🫕",
-      pick_option_2: "หมูกะทะ 🍖",
-      pick_option_3: "ส้มตำ 🥗",
-      pick_option_4: "ไก่ทอด 🍗",
-      pick_option_5: "ของหวาน 🍰",
-      pick_option_6: "ขนมคนสวยอิอิ",
-      secret_box_message: "เค้าขอโทษกับเรื่องที่ผ่านมาที่ทำให้เราทะเลาะกันจนเกือบเลิกกันหลายครั้งแล้ว เค้าขอโทษนะทุกเรื่องและที่มีเรื่องให้ตัวไม่สบายใจแต่เค้าอยากตัวอยอยู่กับเค้าไปเรื่อยๆเลยนะ ถ้าเราทะเลาะกันก็กลับมาคุยกันดีๆนะเพื่อให้เข้าใจกันให้มากขึ้นรับฟังกันและกันมีอะไรก็คุยกันอย่าเก้บใว้คนเดียวเลยนะเราเป็นแฟนกันก็ต้องคอยซัพพอร์ตกันและกันแบบนี้ไปเรื่อยๆเลย เค้ารักแฟ้ม"
-    };
+    <!-- หน้าเมนูหลัก (2x2 Grid) -->
+    <div id="menu-page" class="hidden">
+        <h2 class="text-3xl text-center mb-8">Happy Valentine's Day!</h2>
+        <div class="grid-container">
+            <div class="menu-item" onclick="showMessage('Happy Valentine\'s Day')">Happy Valentine’s Day</div>
+            <div class="menu-item" onclick="showMessage('ตามใจแฟน')">ตามใจแฟน</div>
+            <div class="menu-item" onclick="showMessage('เลือกเมนูเย็นนี้')">เลือกเมนูเย็นนี้</div>
+            <div class="menu-item" onclick="showMessage('กล่องความลับ')">กล่องความลับ</div>
+        </div>
+    </div>
 
-    let config = { ...defaultConfig };
-    let currentWish = null;
+    <!-- ดอกไม้ popup -->
+    <div id="flower-popup" class="flower-popup">
+        <h3>Congratulations! You finished the game!</h3>
+        <img src="flower.png" alt="flower" class="mx-auto mb-4">
+        <button onclick="goToMenuPage()" class="bg-pink-500 text-white p-2 rounded">Go to Menu</button>
+    </div>
 
-    function createConfetti() {
-      const container = document.getElementById('confetti-container');
-      container.innerHTML = '';
-      const colors = ['#ff6b9d', '#ffb347', '#87ceeb', '#98fb98', '#dda0dd', '#ffd700'];
+    <script>
+        const correctCode = "1234"; // รหัสที่ถูกต้อง
+        let currentPage = "login-page";
 
-      for (let i = 0; i < 50; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti-piece';
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = Math.random() * 2 + 's';
-        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-        container.appendChild(confetti);
-      }
-
-      setTimeout(() => container.innerHTML = '', 3000);
-    }
-
-    function showWishOptions() {
-      const container = document.getElementById('wish-options-container');
-      container.innerHTML = '';
-      for (let i = 1; i <= 6; i++) {
-        const option = config[`wish_option_${i}`] || defaultConfig[`wish_option_${i}`];
-        const btn = document.createElement('button');
-        btn.className = 'option-btn w-full bg-white rounded-2xl p-4 shadow-md text-left text-lg font-medium';
-        btn.style.color = '#d4a574';
-        btn.textContent = option;
-        btn.addEventListener('click', () => selectWish(option));
-        container.appendChild(btn);
-      }
-    }
-
-    function selectWish(wish) {
-      currentWish = wish;
-      document.getElementById('wish-result-icon').textContent = '👑';
-      document.getElementById('wish-result-title').textContent = 'ตามใจแฟน';
-      document.getElementById('wish-result-text').textContent = wish;
-      showPage('wish-result-page');
-      createConfetti();
-    }
-
-    function showPickOptions() {
-      const container = document.getElementById('pick-options-container');
-      container.innerHTML = '';
-      for (let i = 1; i <= 6; i++) {
-        const option = config[`pick_option_${i}`] || defaultConfig[`pick_option_${i}`];
-        const btn = document.createElement('button');
-        btn.className = 'option-btn w-full bg-white rounded-2xl p-4 shadow-md text-left text-lg font-medium';
-        btn.style.color = '#9370db';
-        btn.textContent = option;
-        btn.addEventListener('click', () => selectPick(option));
-        container.appendChild(btn);
-      }
-    }
-
-    function selectPick(pick) {
-      document.getElementById('pick-result-icon').textContent = '🎉';
-      document.getElementById('pick-result-text').textContent = pick;
-      showPage('pick-result-page');
-      createConfetti();
-    }
-
-    function showPage(page) {
-      const pages = ['game-page','welcome-section', 'blessing-page', 'wish-page', 'wish-result-page', 'pick-page', 'pick-result-page', 'secret-box-page'];
-      pages.forEach(p => {
-        const el = document.getElementById(p);
-        if (!el) return;
-        if (p === page) {
-          el.classList.remove('hidden');
-          el.classList.add('flex');
-        } else {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
+        function checkCode() {
+            const codeInput = document.getElementById("code-input").value;
+            if (codeInput === correctCode) {
+                changePage("memory-game-page");
+            } else {
+                alert("รหัสไม่ถูกต้อง");
+            }
         }
-      });
-    }
 
-    function updateUI() {
-      const name = config.partner_name || defaultConfig.partner_name;
-      document.getElementById('welcome-title').textContent = `สำหรับ${name}`;
-    }
-
-    function unlock() {
-      const input = document.getElementById('password-input').value;
-      const correctCode = config.secret_code || defaultConfig.secret_code;
-
-      if (input === correctCode) {
-        document.getElementById('lock-screen').classList.add('hidden');
-        document.getElementById('main-content').classList.remove('hidden');
-
-        // ไปหน้าเกมก่อน
-        resetGame();
-        showPage('game-page');
-        createConfetti();
-      } else {
-        const errorMsg = document.getElementById('error-msg');
-        errorMsg.classList.remove('hidden');
-        document.getElementById('password-input').classList.add('animate-shake');
-        setTimeout(() => {
-          document.getElementById('password-input').classList.remove('animate-shake');
-        }, 500);
-      }
-    }
-
-    // ===== Memory Match Game Logic =====
-    const GAME_PAIRS = 6;
-    const GAME_EMOJIS = ['💖','💝','💗','💞','💕','✨','🌸','🍓','🫶','🎀','🥰','🌈'];
-
-    let gameDeck = [];
-    let flipped = [];
-    let lockFlip = false;
-    let matchedCount = 0;
-
-    function shuffle(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
-
-    function buildDeck() {
-      const pick = shuffle([...GAME_EMOJIS]).slice(0, GAME_PAIRS);
-      const deck = shuffle([...pick, ...pick]).map((emoji, idx) => ({
-        id: idx,
-        emoji,
-        matched: false
-      }));
-      return deck;
-    }
-
-    function renderGame() {
-      const grid = document.getElementById('game-grid');
-      const matchCountEl = document.getElementById('match-count');
-      const matchTotalEl = document.getElementById('match-total');
-      const winEl = document.getElementById('game-win');
-      if (!grid) return;
-
-      grid.innerHTML = '';
-      matchCountEl.textContent = String(matchedCount);
-      matchTotalEl.textContent = String(GAME_PAIRS);
-
-      gameDeck.forEach((card) => {
-        const el = document.createElement('div');
-        el.className = 'game-card';
-        el.dataset.id = card.id;
-
-        el.innerHTML = `
-          <div class="back">💟</div>
-          <div class="front">${card.emoji}</div>
-        `;
-
-        el.addEventListener('click', () => onFlipCard(el));
-        grid.appendChild(el);
-      });
-
-      if (matchedCount === GAME_PAIRS) winEl.classList.remove('hidden');
-      else winEl.classList.add('hidden');
-    }
-
-    function resetGame() {
-      gameDeck = buildDeck();
-      flipped = [];
-      lockFlip = false;
-      matchedCount = 0;
-      renderGame();
-      document.getElementById('game-win')?.classList.add('hidden');
-      const mc = document.getElementById('match-count');
-      if (mc) mc.textContent = '0';
-    }
-
-    function onFlipCard(el) {
-      if (lockFlip) return;
-      const id = Number(el.dataset.id);
-      const card = gameDeck.find(c => c.id === id);
-      if (!card || card.matched) return;
-      if (el.classList.contains('flipped')) return;
-
-      el.classList.add('flipped');
-      flipped.push({ el, card });
-
-      if (flipped.length === 2) {
-        lockFlip = true;
-        const [a, b] = flipped;
-
-        if (a.card.emoji === b.card.emoji) {
-          a.card.matched = true;
-          b.card.matched = true;
-          a.el.classList.add('matched');
-          b.el.classList.add('matched');
-
-          matchedCount += 1;
-          document.getElementById('match-count').textContent = String(matchedCount);
-
-          flipped = [];
-          lockFlip = false;
-
-          if (matchedCount === GAME_PAIRS) {
-            createConfetti();
-            document.getElementById('game-win').classList.remove('hidden');
-          }
-        } else {
-          setTimeout(() => {
-            a.el.classList.remove('flipped');
-            b.el.classList.remove('flipped');
-            flipped = [];
-            lockFlip = false;
-          }, 650);
+        function startMemoryGame() {
+            // รันเกมจับคู่ภาพ (ตัวอย่าง)
+            alert("Game Started!");
+            setTimeout(() => {
+                showFlowerPopup();
+            }, 2000);
         }
-      }
-    }
 
-    // Event Listeners
-    document.getElementById('unlock-btn').addEventListener('click', unlock);
-    document.getElementById('password-input').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') unlock();
-    });
+        function showFlowerPopup() {
+            document.getElementById("flower-popup").style.display = "block";
+        }
 
-    document.getElementById('menu-blessing').addEventListener('click', () => {
-      document.getElementById('blessing-content').innerHTML =
-        (config.blessing_message || defaultConfig.blessing_message).replace(/\n/g, '<br>');
-      showPage('blessing-page');
-    });
+        function changePage(pageId) {
+            document.getElementById(currentPage).classList.add("hidden");
+            document.getElementById(pageId).classList.remove("hidden");
+            currentPage = pageId;
+        }
 
-    document.getElementById('menu-your-wish').addEventListener('click', () => {
-      showWishOptions();
-      showPage('wish-page');
-    });
+        function goToMenuPage() {
+            changePage("menu-page");
+        }
 
-    document.getElementById('menu-pick-one').addEventListener('click', () => {
-      showPickOptions();
-      showPage('pick-page');
-    });
-
-    document.getElementById('menu-secret-box').addEventListener('click', () => {
-      document.getElementById('secret-box-content').textContent =
-        config.secret_box_message || defaultConfig.secret_box_message;
-      showPage('secret-box-page');
-      createConfetti();
-    });
-
-    document.getElementById('back-menu-1').addEventListener('click', () => showPage('welcome-section'));
-    document.getElementById('back-menu-2').addEventListener('click', () => showPage('welcome-section'));
-    document.getElementById('back-menu-3').addEventListener('click', () => showPage('welcome-section'));
-    document.getElementById('back-menu-4').addEventListener('click', () => showPage('welcome-section'));
-    document.getElementById('back-menu-5').addEventListener('click', () => showPage('welcome-section'));
-    document.getElementById('back-menu-6').addEventListener('click', () => showPage('welcome-section'));
-
-    document.getElementById('pick-again-wish').addEventListener('click', () => {
-      showWishOptions();
-      showPage('wish-page');
-    });
-
-    document.getElementById('pick-again-pick').addEventListener('click', () => {
-      showPickOptions();
-      showPage('pick-page');
-    });
-
-    // Game buttons
-    document.getElementById('restart-game').addEventListener('click', () => resetGame());
-    document.getElementById('go-to-menu').addEventListener('click', () => showPage('welcome-section'));
-
-    // SDK Integration
-    async function onConfigChange(newConfig) {
-      config = { ...defaultConfig, ...newConfig };
-      updateUI();
-      if (document.getElementById('wish-options-container').innerHTML) showWishOptions();
-      if (document.getElementById('pick-options-container').innerHTML) showPickOptions();
-    }
-
-    function mapToCapabilities(cfg) {
-      return {
-        recolorables: [],
-        borderables: [],
-        fontEditable: undefined,
-        fontSizeable: undefined
-      };
-    }
-
-    function mapToEditPanelValues(cfg) {
-      return new Map([
-        ["secret_code", cfg.secret_code || defaultConfig.secret_code],
-        ["partner_name", cfg.partner_name || defaultConfig.partner_name],
-        ["blessing_message", cfg.blessing_message || defaultConfig.blessing_message],
-        ["wish_option_1", cfg.wish_option_1 || defaultConfig.wish_option_1],
-        ["wish_option_2", cfg.wish_option_2 || defaultConfig.wish_option_2],
-        ["wish_option_3", cfg.wish_option_3 || defaultConfig.wish_option_3],
-        ["wish_option_4", cfg.wish_option_4 || defaultConfig.wish_option_4],
-        ["wish_option_5", cfg.wish_option_5 || defaultConfig.wish_option_5],
-        ["wish_option_6", cfg.wish_option_6 || defaultConfig.wish_option_6],
-        ["pick_option_1", cfg.pick_option_1 || defaultConfig.pick_option_1],
-        ["pick_option_2", cfg.pick_option_2 || defaultConfig.pick_option_2],
-        ["pick_option_3", cfg.pick_option_3 || defaultConfig.pick_option_3],
-        ["pick_option_4", cfg.pick_option_4 || defaultConfig.pick_option_4],
-        ["pick_option_5", cfg.pick_option_5 || defaultConfig.pick_option_5],
-        ["pick_option_6", cfg.pick_option_6 || defaultConfig.pick_option_6],
-        ["secret_box_message", cfg.secret_box_message || defaultConfig.secret_box_message]
-      ]);
-    }
-
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange,
-        mapToCapabilities,
-        mapToEditPanelValues
-      });
-    }
-
-    updateUI();
-  </script>
+        function showMessage(menu) {
+            alert(`คุณเลือก: ${menu}`);
+        }
+    </script>
 </body>
 </html>
